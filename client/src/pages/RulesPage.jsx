@@ -400,5 +400,3 @@ export function RulesPage() {
   );
 }
 
-}
-
