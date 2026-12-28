@@ -1,10 +1,10 @@
 export function Logo({ collapsed = false }) {
   return (
     <div className="flex items-center gap-2.5">
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#4F46E5] text-white shadow-sm">
+      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#1E40AF] bg-[#1D4ED8] text-white">
         <svg
-          width="20"
-          height="20"
+          width="18"
+          height="18"
           viewBox="0 0 24 24"
           fill="none"
           aria-hidden="true"
@@ -27,15 +27,14 @@ export function Logo({ collapsed = false }) {
       </div>
       {!collapsed && (
         <div className="min-w-0 leading-tight">
-          <p className="text-base font-bold tracking-tight text-slate-900 dark:text-white">
-            Env<span className="text-[#4F46E5] dark:text-indigo-400">Sync</span>
+          <p className="text-sm font-bold tracking-tight text-[#181B1F] dark:text-[#F3F4F6]">
+            Env<span className="text-[#1D4ED8] dark:text-[#60A5FA]">Sync</span>
           </p>
-          <p className="truncate text-[10px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Config Readiness
+          <p className="truncate font-mono text-[10px] uppercase tracking-wider text-[#6B7280] dark:text-[#9CA3AF]">
+            config audit
           </p>
         </div>
       )}
     </div>
   );
 }
-

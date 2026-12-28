@@ -14,7 +14,7 @@ import {
   CheckCircle2,
   XCircle,
   FileBarChart2,
-  Sparkles,
+  SpellCheck2,
   Info,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -259,7 +259,7 @@ export function EnvironmentDetailsPage() {
         </div>
 
         <div className="mt-4 flex items-start gap-2 rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs text-slate-600 dark:border-slate-700 dark:bg-slate-800/40 dark:text-slate-300">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#4F46E5]" aria-hidden="true" />
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#1D4ED8]" aria-hidden="true" />
           <span>
             Configuration readiness is advisory and based on locally validated metadata only. It
             does not guarantee successful deployment or verify secret values on remote servers.
@@ -271,7 +271,7 @@ export function EnvironmentDetailsPage() {
       {activeTypos.length > 0 && (
         <section className="card border-amber-200 bg-amber-50/40 p-5 dark:border-amber-900/60 dark:bg-amber-950/20">
           <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#D97706]">
-            <Sparkles className="h-4 w-4" aria-hidden="true" />
+            <SpellCheck2 className="h-4 w-4" aria-hidden="true" />
             Possible Typo Suggestions (Levenshtein Distance)
           </div>
           <div className="space-y-2.5">
@@ -286,7 +286,7 @@ export function EnvironmentDetailsPage() {
                     <code className="rounded bg-red-50 px-1.5 py-0.5 font-mono text-xs text-[#DC2626] dark:bg-red-950/60">
                       {t.unexpectedKey}
                     </code>{' '}
-                    — did you mean{' '}
+                   : did you mean{' '}
                     <code className="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-xs text-[#16A34A] dark:bg-emerald-950/60">
                       {t.suggestedKey}
                     </code>
@@ -459,7 +459,7 @@ export function EnvironmentDetailsPage() {
         open={keyModalOpen}
         onClose={() => setKeyModalOpen(false)}
         title={editingKey ? `Edit metadata: ${editingKey.key}` : 'Add configuration key metadata'}
-        subtitle="Enter structural metadata only — NEVER enter secret values."
+        subtitle="Enter structural metadata only: NEVER enter secret values."
       >
         <form onSubmit={keyForm.handleSubmit(onSaveKey)} className="space-y-4">
           <div>
@@ -490,11 +490,11 @@ export function EnvironmentDetailsPage() {
           </div>
           <div className="flex flex-col gap-2 text-sm">
             <label className="flex items-center gap-2">
-              <input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-[#4F46E5]" {...keyForm.register('isEmpty')} />
+              <input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-[#1D4ED8]" {...keyForm.register('isEmpty')} />
               <span>Value is empty</span>
             </label>
             <label className="flex items-center gap-2">
-              <input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-[#4F46E5]" {...keyForm.register('isValid')} />
+              <input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-[#1D4ED8]" {...keyForm.register('isValid')} />
               <span>Locally validated as valid</span>
             </label>
           </div>

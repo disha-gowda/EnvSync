@@ -4,7 +4,7 @@ export function ErrorBanner({ message = 'Failed to load data.', onRetry }) {
   return (
     <div
       role="alert"
-      className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-[#DC2626] dark:border-red-900/70 dark:bg-red-950/40 dark:text-red-300"
+      className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-[#DC2626] dark:border-red-900/70 dark:bg-red-950/40 dark:text-red-300"
     >
       <div className="flex items-center gap-2.5">
         <AlertCircle className="h-5 w-5 shrink-0" aria-hidden="true" />

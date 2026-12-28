@@ -115,7 +115,7 @@ export function ReportsPage() {
                     <td className="px-4 py-3">
                       <Link
                         to={`/reports/${rep._id}`}
-                        className="font-semibold text-slate-900 hover:text-[#4F46E5] dark:text-white dark:hover:text-indigo-400"
+                        className="font-semibold text-slate-900 hover:text-[#1D4ED8] dark:text-white dark:hover:text-blue-400"
                       >
                         {rep.projectName}
                       </Link>

@@ -8,7 +8,7 @@ import {
   XCircle,
   AlertTriangle,
   Minus,
-  Sparkles,
+  SpellCheck2,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { api, downloadBlob } from '../api/client.js';
@@ -19,7 +19,7 @@ import { StatusBadge } from '../components/common/StatusBadge.jsx';
 import { extractApiError } from '../utils/format.js';
 
 function CellBadge({ cell }) {
-  if (!cell) return <span className="text-xs text-slate-400">—</span>;
+  if (!cell) return <span className="text-xs text-slate-400">-</span>;
   const styles = {
     VALID: { cls: 'bg-emerald-50 text-[#16A34A] dark:bg-emerald-950/50 dark:text-emerald-400', icon: CheckCircle2 },
     PRESENT: { cls: 'bg-emerald-50 text-[#16A34A] dark:bg-emerald-950/50 dark:text-emerald-400', icon: CheckCircle2 },
@@ -214,7 +214,7 @@ export function ComparePage() {
                     onClick={() => toggleEnv(env._id)}
                     className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
                       active
-                        ? 'border-[#4F46E5] bg-indigo-50 text-[#4F46E5] dark:bg-indigo-950/60 dark:text-indigo-300'
+                        ? 'border-[#1D4ED8] bg-blue-50 text-[#1D4ED8] dark:bg-blue-950/60 dark:text-blue-300'
                         : 'border-slate-300 bg-white text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
                     }`}
                   >
@@ -258,7 +258,7 @@ export function ComparePage() {
           {matrix.typoSuggestions?.length > 0 && (
             <div className="card border-amber-200 bg-amber-50/40 p-4 dark:border-amber-900/60 dark:bg-amber-950/20">
               <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-[#D97706]">
-                <Sparkles className="h-4 w-4" aria-hidden="true" />
+                <SpellCheck2 className="h-4 w-4" aria-hidden="true" />
                 Potential Misspelled Keys Detected
               </div>
               <ul className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
@@ -297,7 +297,7 @@ export function ComparePage() {
                   onClick={() => setFilterMode(btn.id)}
                   className={`rounded-lg px-3 py-2 text-xs font-medium transition ${
                     filterMode === btn.id
-                      ? 'bg-[#4F46E5] text-white'
+                      ? 'bg-[#1D4ED8] text-white'
                       : 'border border-slate-300 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
                   }`}
                 >
@@ -340,7 +340,7 @@ export function ComparePage() {
                               {row.key}
                             </code>
                             {row.required && (
-                              <span className="rounded bg-indigo-50 px-1.5 py-0.5 text-[10px] font-medium text-[#4F46E5] dark:bg-indigo-950/60 dark:text-indigo-300">
+                              <span className="rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-medium text-[#1D4ED8] dark:bg-blue-950/60 dark:text-blue-300">
                                 REQ
                               </span>
                             )}

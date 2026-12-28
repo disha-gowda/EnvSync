@@ -25,8 +25,8 @@ import {
   PieChart,
   Pie,
   Cell,
-  AreaChart,
-  Area,
+  LineChart,
+  Line,
 } from 'recharts';
 import { api } from '../api/client.js';
 import { StatusBadge } from '../components/common/StatusBadge.jsx';
@@ -116,14 +116,14 @@ export function DashboardPage() {
 
   const cards = data?.cards || {};
   const kpiItems = [
-    { label: 'Total Projects', value: cards.totalProjects ?? 0, icon: FolderKanban, tone: 'text-[#4F46E5]' },
+    { label: 'Total Projects', value: cards.totalProjects ?? 0, icon: FolderKanban, tone: 'text-[#1D4ED8]' },
     { label: 'Total Environments', value: cards.totalEnvironments ?? 0, icon: Layers, tone: 'text-sky-600' },
     { label: 'Configuration Keys', value: cards.totalConfigurationKeys ?? 0, icon: KeyRound, tone: 'text-slate-700 dark:text-slate-200' },
     { label: 'Missing Required', value: cards.missingRequiredConfigurations ?? 0, icon: AlertOctagon, tone: 'text-[#DC2626]' },
     { label: 'Invalid / Empty', value: cards.invalidConfigurations ?? 0, icon: AlertTriangle, tone: 'text-[#D97706]' },
     { label: 'Ready Environments', value: cards.deploymentReadyEnvironments ?? 0, icon: CheckCircle2, tone: 'text-[#16A34A]' },
     { label: 'Blocked Environments', value: cards.blockedEnvironments ?? 0, icon: XCircle, tone: 'text-[#DC2626]' },
-    { label: 'Avg Readiness', value: formatScore(cards.averageReadiness), icon: Gauge, tone: 'text-[#4F46E5]' },
+    { label: 'Avg Readiness', value: formatScore(cards.averageReadiness), icon: Gauge, tone: 'text-[#1D4ED8]' },
   ];
 
   return (
@@ -214,7 +214,7 @@ export function DashboardPage() {
                       />
                       <Bar dataKey="readiness" radius={[6, 6, 0, 0]} maxBarSize={44}>
                         {data.environmentReadinessChart.map((entry, idx) => (
-                          <Cell key={idx} fill={BAR_COLORS[entry.status] || '#4F46E5'} />
+                          <Cell key={idx} fill={BAR_COLORS[entry.status] || '#1D4ED8'} />
                         ))}
                       </Bar>
                     </BarChart>
@@ -283,26 +283,20 @@ export function DashboardPage() {
             </p>
             <div className="mt-4 h-52">
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={data?.changesOverTime || []} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
-                  <defs>
-                    <linearGradient id="envsyncChanges" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#4F46E5" stopOpacity={0.22} />
-                      <stop offset="95%" stopColor="#4F46E5" stopOpacity={0} />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-                  <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#64748b' }} />
-                  <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#64748b' }} />
-                  <Tooltip contentStyle={{ borderRadius: '8px', fontSize: '12px' }} />
-                  <Area
+                <LineChart data={data?.changesOverTime || []} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#d8dce3" vertical={false} />
+                  <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#6b7280' }} />
+                  <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#6b7280' }} />
+                  <Tooltip contentStyle={{ borderRadius: '6px', borderColor: '#c8cdd6', fontSize: '12px' }} />
+                  <Line
                     type="monotone"
                     dataKey="changes"
-                    stroke="#4F46E5"
+                    stroke="#1D4ED8"
                     strokeWidth={2}
-                    fillOpacity={1}
-                    fill="url(#envsyncChanges)"
+                    dot={{ r: 3, fill: '#1D4ED8' }}
+                    activeDot={{ r: 4 }}
                   />
-                </AreaChart>
+                </LineChart>
               </ResponsiveContainer>
             </div>
           </div>
@@ -350,7 +344,7 @@ export function DashboardPage() {
                 <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
                   Projects Requiring Attention
                 </h2>
-                <Link to="/projects" className="text-xs font-medium text-[#4F46E5] hover:underline dark:text-indigo-400">
+                <Link to="/projects" className="text-xs font-medium text-[#1D4ED8] hover:underline dark:text-blue-400">
                   View all
                 </Link>
               </div>
@@ -365,7 +359,7 @@ export function DashboardPage() {
                       <div className="min-w-0">
                         <Link
                           to={`/projects/${item.projectId}`}
-                          className="truncate text-sm font-semibold text-slate-900 hover:text-[#4F46E5] dark:text-white dark:hover:text-indigo-400"
+                          className="truncate text-sm font-semibold text-slate-900 hover:text-[#1D4ED8] dark:text-white dark:hover:text-blue-400"
                         >
                           {item.projectName}
                         </Link>
@@ -389,7 +383,7 @@ export function DashboardPage() {
                 <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
                   Recent Validation Reports
                 </h2>
-                <Link to="/reports" className="text-xs font-medium text-[#4F46E5] hover:underline dark:text-indigo-400">
+                <Link to="/reports" className="text-xs font-medium text-[#1D4ED8] hover:underline dark:text-blue-400">
                   View all
                 </Link>
               </div>
@@ -404,7 +398,7 @@ export function DashboardPage() {
                       <div className="min-w-0">
                         <Link
                           to={`/reports/${rep._id}`}
-                          className="truncate text-sm font-semibold text-slate-900 hover:text-[#4F46E5] dark:text-white dark:hover:text-indigo-400"
+                          className="truncate text-sm font-semibold text-slate-900 hover:text-[#1D4ED8] dark:text-white dark:hover:text-blue-400"
                         >
                           {rep.projectName} · {rep.environmentName}
                         </Link>
@@ -426,7 +420,7 @@ export function DashboardPage() {
               <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
                 Recent Activity Timeline
               </h2>
-              <Link to="/activity" className="text-xs font-medium text-[#4F46E5] hover:underline dark:text-indigo-400">
+              <Link to="/activity" className="text-xs font-medium text-[#1D4ED8] hover:underline dark:text-blue-400">
                 Full log
               </Link>
             </div>
@@ -436,14 +430,14 @@ export function DashboardPage() {
               <ol className="space-y-3 border-l-2 border-slate-200 pl-4 dark:border-slate-700">
                 {data.recentActivity.slice(0, 6).map((act) => (
                   <li key={act._id} className="relative">
-                    <span className="absolute -left-[21px] top-1.5 h-2.5 w-2.5 rounded-full bg-[#4F46E5]" />
+                    <span className="absolute -left-[21px] top-1.5 h-2.5 w-2.5 rounded-full bg-[#1D4ED8]" />
                     <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
                       <span className="font-medium text-slate-800 dark:text-slate-200">
                         {humanizeAction(act.action)}
                         {act.sanitizedDetails?.projectName && (
                           <span className="font-normal text-slate-500 dark:text-slate-400">
                             {' '}
-                            — {act.sanitizedDetails.projectName}
+                           : {act.sanitizedDetails.projectName}
                           </span>
                         )}
                         {act.sanitizedDetails?.environmentName && (

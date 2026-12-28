@@ -19,6 +19,7 @@ import { ReportDetailsPage } from './pages/ReportDetailsPage.jsx';
 import { ActivityPage } from './pages/ActivityPage.jsx';
 import { SettingsPage } from './pages/SettingsPage.jsx';
 import { NotFoundPage } from './pages/NotFoundPage.jsx';
+import { PrivacyPolicyPage, TermsPage } from './pages/LegalPages.jsx';
 
 export default function App() {
   return (
@@ -35,6 +36,8 @@ export default function App() {
           <Routes>
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
+            <Route path="/privacy" element={<PrivacyPolicyPage />} />
+            <Route path="/terms" element={<TermsPage />} />
 
             <Route element={<ProtectedRoute />}>
               <Route element={<AppLayout />}>

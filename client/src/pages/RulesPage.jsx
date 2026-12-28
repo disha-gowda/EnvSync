@@ -228,7 +228,7 @@ export function RulesPage() {
                     <td className="px-4 py-3">
                       <span
                         className={`rounded-md px-2 py-0.5 text-xs font-medium ${rule.required
-                            ? 'bg-indigo-50 text-[#4F46E5] dark:bg-indigo-950/60 dark:text-indigo-300'
+                            ? 'bg-blue-50 text-[#1D4ED8] dark:bg-blue-950/60 dark:text-blue-300'
                             : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
                           }`}
                       >
@@ -250,7 +250,7 @@ export function RulesPage() {
                       <button
                         type="button"
                         onClick={() => toggleRule(rule)}
-                        className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 hover:text-[#4F46E5] dark:text-slate-300"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 hover:text-[#1D4ED8] dark:text-slate-300"
                       >
                         {rule.enabled ? (
                           <>
@@ -348,7 +348,7 @@ export function RulesPage() {
           <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
             <input
               type="checkbox"
-              className="h-4 w-4 rounded border-slate-300 text-[#4F46E5]"
+              className="h-4 w-4 rounded border-slate-300 text-[#1D4ED8]"
               {...form.register('required')}
             />
             <span>Required variable (failure blocks deployment readiness)</span>
@@ -365,7 +365,7 @@ export function RulesPage() {
                     type="button"
                     onClick={() => toggleEnvScope(envName)}
                     className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${active
-                        ? 'border-[#4F46E5] bg-indigo-50 text-[#4F46E5] dark:bg-indigo-950/60 dark:text-indigo-300'
+                        ? 'border-[#1D4ED8] bg-blue-50 text-[#1D4ED8] dark:bg-blue-950/60 dark:text-blue-300'
                         : 'border-slate-300 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
                       }`}
                   >

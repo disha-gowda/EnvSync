@@ -11,7 +11,7 @@ export function Breadcrumbs({ items = [] }) {
           <span key={idx} className="inline-flex items-center gap-1.5">
             {idx > 0 && <ChevronRight className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />}
             {item.to && !isLast ? (
-              <Link to={item.to} className="transition hover:text-[#4F46E5] dark:hover:text-indigo-400">
+              <Link to={item.to} className="transition hover:text-[#1D4ED8] dark:hover:text-blue-400">
                 {item.label}
               </Link>
             ) : (

@@ -127,7 +127,7 @@ export function VersionHistoryPage() {
               <div
                 key={snap._id}
                 className={`card flex flex-wrap items-center justify-between gap-4 p-5 ${
-                  isSelected ? 'border-[#4F46E5] ring-1 ring-indigo-500/30' : ''
+                  isSelected ? 'border-[#1D4ED8] ring-1 ring-blue-600/30' : ''
                 }`}
               >
                 <div className="flex items-start gap-3">
@@ -136,7 +136,7 @@ export function VersionHistoryPage() {
                     checked={isSelected}
                     onChange={() => toggleCompareSelection(snap._id)}
                     aria-label={`Select version ${snap.version} for comparison`}
-                    className="mt-1 h-4 w-4 rounded border-slate-300 text-[#4F46E5]"
+                    className="mt-1 h-4 w-4 rounded border-slate-300 text-[#1D4ED8]"
                   />
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -144,7 +144,7 @@ export function VersionHistoryPage() {
                         v{snap.version}
                       </span>
                       {idx === 0 && (
-                        <span className="rounded bg-indigo-50 px-2 py-0.5 text-[11px] font-medium text-[#4F46E5] dark:bg-indigo-950/60 dark:text-indigo-300">
+                        <span className="rounded bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-[#1D4ED8] dark:bg-blue-950/60 dark:text-blue-300">
                           Current
                         </span>
                       )}
@@ -200,7 +200,7 @@ export function VersionHistoryPage() {
         open={Boolean(detailSnapshot)}
         onClose={() => setDetailSnapshot(null)}
         title={detailSnapshot ? `Snapshot v${detailSnapshot.version} Metadata` : 'Snapshot'}
-        subtitle="Sanitized metadata snapshot — secret values are never stored."
+        subtitle="Sanitized metadata snapshot: secret values are never stored."
         size="lg"
       >
         {detailSnapshot && (

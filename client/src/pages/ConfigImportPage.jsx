@@ -110,7 +110,7 @@ export function ConfigImportPage() {
     if (!parseResult) return;
     setSubmitting(true);
     try {
-      // Strictly send sanitized metadata only — ZERO secret values leave the browser
+      // Strictly send sanitized metadata only: ZERO secret values leave the browser
       const payload = {
         metadata: parseResult.metadata.map((item) => ({
           key: item.key,
@@ -157,7 +157,7 @@ export function ConfigImportPage() {
         </p>
       </div>
 
-      <div className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-sm text-emerald-900 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200">
+      <div className="flex items-start gap-3 rounded-md border border-emerald-200 bg-emerald-50/70 p-4 text-sm text-emerald-900 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200">
         <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#16A34A]" aria-hidden="true" />
         <div className="space-y-1 text-xs leading-relaxed">
           <p className="font-semibold">Zero-Secret Privacy Guarantee</p>
@@ -186,13 +186,13 @@ export function ConfigImportPage() {
               }}
               onDragLeave={() => setDragActive(false)}
               onDrop={handleDrop}
-              className={`flex flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-12 text-center transition ${
+              className={`flex flex-col items-center justify-center rounded-md border-2 border-dashed px-6 py-12 text-center transition ${
                 dragActive
-                  ? 'border-[#4F46E5] bg-indigo-50/60 dark:bg-indigo-950/30'
+                  ? 'border-[#1D4ED8] bg-blue-50/60 dark:bg-blue-950/30'
                   : 'border-slate-300 bg-slate-50/50 dark:border-slate-700 dark:bg-slate-800/30'
               }`}
             >
-              <Upload className="mb-3 h-8 w-8 text-[#4F46E5]" aria-hidden="true" />
+              <Upload className="mb-3 h-8 w-8 text-[#1D4ED8]" aria-hidden="true" />
               <p className="text-sm font-medium text-slate-800 dark:text-slate-100">
                 Drag and drop your .env file here
               </p>
@@ -311,7 +311,7 @@ export function ConfigImportPage() {
           </div>
 
           {parseResult.invalidLines.length > 0 && (
-            <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-xs text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-200">
+            <div className="rounded-md border border-amber-200 bg-amber-50/70 p-4 text-xs text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-200">
               <p className="mb-1.5 font-semibold">Malformed lines detected (raw text hidden):</p>
               <ul className="list-disc space-y-0.5 pl-5">
                 {parseResult.invalidLines.map((line, i) => (
@@ -324,7 +324,7 @@ export function ConfigImportPage() {
           )}
 
           {parseResult.unsupportedWarnings?.length > 0 && (
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-800/40 dark:text-slate-300">
+            <div className="rounded-md border border-slate-200 bg-slate-50 p-4 text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-800/40 dark:text-slate-300">
               <p className="mb-1 font-semibold">Unsupported syntax warnings:</p>
               <ul className="list-disc space-y-0.5 pl-5">
                 {parseResult.unsupportedWarnings.map((w, i) => (

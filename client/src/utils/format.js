@@ -1,7 +1,7 @@
 export function formatDateTime(value) {
   if (!value) return 'Never';
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return '—';
+  if (Number.isNaN(date.getTime())) return '-';
   return new Intl.DateTimeFormat('en-US', {
     month: 'short',
     day: 'numeric',
@@ -26,7 +26,7 @@ export function formatRelativeTime(value) {
 }
 
 export function formatScore(score) {
-  if (score === null || score === undefined) return '—';
+  if (score === null || score === undefined) return '-';
   return `${score}%`;
 }
 

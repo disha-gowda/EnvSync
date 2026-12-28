@@ -78,7 +78,7 @@ export function SettingsPage() {
       {/* Profile */}
       <section className="card p-6">
         <div className="mb-4 flex items-center gap-2">
-          <User className="h-4 w-4 text-[#4F46E5]" aria-hidden="true" />
+          <User className="h-4 w-4 text-[#1D4ED8]" aria-hidden="true" />
           <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Profile Information</h2>
         </div>
         <form onSubmit={profileForm.handleSubmit(onSaveProfile)} className="space-y-4">
@@ -104,7 +104,7 @@ export function SettingsPage() {
       {/* Password */}
       <section className="card p-6">
         <div className="mb-4 flex items-center gap-2">
-          <KeyRound className="h-4 w-4 text-[#4F46E5]" aria-hidden="true" />
+          <KeyRound className="h-4 w-4 text-[#1D4ED8]" aria-hidden="true" />
           <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Change Password</h2>
         </div>
         {pwError && (

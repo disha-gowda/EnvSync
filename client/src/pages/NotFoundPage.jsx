@@ -3,11 +3,11 @@ import { ArrowLeft, FileQuestion } from 'lucide-react';
 
 export function NotFoundPage() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#F8FAFC] px-4 text-center dark:bg-[#0F172A]">
-      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-indigo-50 text-[#4F46E5] dark:bg-indigo-950/60 dark:text-indigo-400">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[#F4F5F7] px-4 text-center dark:bg-[#111315]">
+      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 text-[#1D4ED8] dark:bg-blue-950/60 dark:text-blue-400">
         <FileQuestion className="h-7 w-7" aria-hidden="true" />
       </div>
-      <p className="text-sm font-semibold text-[#4F46E5]">404</p>
+      <p className="text-sm font-semibold text-[#1D4ED8]">404</p>
       <h1 className="mt-1 text-2xl font-bold text-slate-900 dark:text-white">Page not found</h1>
       <p className="mt-2 max-w-sm text-sm text-slate-500 dark:text-slate-400">
         The page you requested does not exist or may have been moved.

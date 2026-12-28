@@ -174,7 +174,7 @@ export function ProjectDetailsPage() {
                   href={project.repositoryUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-[#4F46E5] hover:underline dark:text-indigo-400"
+                  className="inline-flex items-center gap-1 font-medium text-[#1D4ED8] hover:underline dark:text-blue-400"
                 >
                   Repository <ExternalLink className="h-3 w-3" aria-hidden="true" />
                 </a>
@@ -239,7 +239,7 @@ export function ProjectDetailsPage() {
                   <div>
                     <Link
                       to={`/environments/${env._id}`}
-                      className="text-base font-semibold text-slate-900 hover:text-[#4F46E5] dark:text-white dark:hover:text-indigo-400"
+                      className="text-base font-semibold text-slate-900 hover:text-[#1D4ED8] dark:text-white dark:hover:text-blue-400"
                     >
                       {env.name}
                     </Link>
@@ -331,7 +331,7 @@ export function ProjectDetailsPage() {
                     <td className="py-2.5 text-right">
                       <Link
                         to={`/reports/${rep._id}`}
-                        className="text-xs font-semibold text-[#4F46E5] hover:underline dark:text-indigo-400"
+                        className="text-xs font-semibold text-[#1D4ED8] hover:underline dark:text-blue-400"
                       >
                         View
                       </Link>

@@ -22,37 +22,36 @@ export function Modal({ open, onClose, title, subtitle, children, size = 'md' })
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
       onClick={onClose}
     >
       <div
-        className={`w-full ${sizeClasses[size] || sizeClasses.md} max-h-[90vh] overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-900`}
+        className={`w-full ${sizeClasses[size] || sizeClasses.md} max-h-[90vh] overflow-y-auto rounded-md border border-[#C8CDD6] bg-[#FBFBFC] dark:border-[#343A43] dark:bg-[#181B1F]`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between border-b border-slate-200 px-6 py-4 dark:border-slate-800">
+        <div className="flex items-start justify-between border-b border-[#D8DCE3] px-5 py-4 dark:border-[#2A2F36]">
           <div>
-            <h2 id="modal-title" className="text-lg font-semibold text-slate-900 dark:text-white">
+            <h2 id="modal-title" className="text-base font-semibold text-[#181B1F] dark:text-[#F3F4F6]">
               {title}
             </h2>
             {subtitle && (
-              <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">{subtitle}</p>
+              <p className="mt-0.5 text-xs text-[#6B7280] dark:text-[#9CA3AF]">{subtitle}</p>
             )}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+            className="rounded-md p-1 text-[#6B7280] hover:bg-[#ECEFF3] hover:text-[#181B1F] dark:hover:bg-[#272C33] dark:hover:text-[#F3F4F6]"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
-        <div className="px-6 py-5">{children}</div>
+        <div className="px-5 py-4">{children}</div>
       </div>
     </div>
   );
 }
-

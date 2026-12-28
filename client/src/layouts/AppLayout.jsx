@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
   FolderKanban,
@@ -48,70 +48,71 @@ export function AppLayout() {
   };
 
   const navLinkClass = ({ isActive }) =>
-    `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+    `flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
       isActive
-        ? 'bg-indigo-50 text-[#4F46E5] dark:bg-indigo-950/60 dark:text-indigo-300'
-        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/80 dark:hover:text-slate-100'
+        ? 'bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] dark:bg-[#172554]/60 dark:text-[#93C5FD] dark:border-[#1E3A8A]'
+        : 'border border-transparent text-[#4B5563] hover:bg-[#ECEFF3] hover:text-[#181B1F] dark:text-[#9CA3AF] dark:hover:bg-[#22262C] dark:hover:text-[#F3F4F6]'
     }`;
 
   return (
-    <div className="flex min-h-screen bg-[#F8FAFC] dark:bg-[#0F172A]">
-      {/* Desktop Sidebar */}
+    <div className="flex min-h-screen bg-[#F4F5F7] dark:bg-[#111315]">
       <aside
-        className={`no-print hidden shrink-0 flex-col border-r border-slate-200 bg-white transition-all duration-200 lg:flex dark:border-slate-800 dark:bg-slate-900 ${
-          collapsed ? 'w-[72px]' : 'w-64'
+        className={`no-print hidden shrink-0 flex-col border-r border-[#D8DCE3] bg-[#FBFBFC] lg:flex dark:border-[#2A2F36] dark:bg-[#181B1F] ${
+          collapsed ? 'w-[68px]' : 'w-60'
         }`}
       >
-        <div className="flex h-16 items-center justify-between border-b border-slate-200 px-4 dark:border-slate-800">
+        <div className="flex h-14 items-center justify-between border-b border-[#D8DCE3] px-3.5 dark:border-[#2A2F36]">
           <Logo collapsed={collapsed} />
           <button
             type="button"
             onClick={() => setCollapsed((c) => !c)}
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+            className="rounded-md p-1 text-[#6B7280] hover:bg-[#ECEFF3] hover:text-[#181B1F] dark:hover:bg-[#272C33] dark:hover:text-[#F3F4F6]"
           >
-            {collapsed ? (
-              <PanelLeftOpen className="h-4 w-4" />
-            ) : (
-              <PanelLeftClose className="h-4 w-4" />
-            )}
+            {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
           </button>
         </div>
 
-        <nav className="flex-1 space-y-1 p-3" aria-label="Main navigation">
+        <nav className="flex-1 space-y-1 p-2.5" aria-label="Main navigation">
           {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
             <NavLink key={to} to={to} className={navLinkClass} title={collapsed ? label : undefined}>
-              <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
               {!collapsed && <span>{label}</span>}
             </NavLink>
           ))}
         </nav>
 
-        <div className="border-t border-slate-200 p-3 dark:border-slate-800">
+        <div className="border-t border-[#D8DCE3] p-2.5 dark:border-[#2A2F36]">
           {!collapsed && (
-            <div className="mb-3 rounded-lg border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-[11px] text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-300">
+            <div className="mb-2.5 rounded-md border border-[#BBF7D0] bg-[#ECFDF5] px-2.5 py-2 text-[11px] text-[#14532D] dark:border-[#14532D] dark:bg-[#0B2619] dark:text-[#86EFAC]">
               <div className="flex items-center gap-1.5 font-semibold">
                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                 Zero-Secret Mode
               </div>
               <p className="mt-0.5 leading-snug">
-                Secret values never leave your browser. Metadata only.
+                Values stay in browser memory. Metadata only.
               </p>
             </div>
           )}
           <button
             type="button"
             onClick={handleLogout}
-            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-red-50 hover:text-[#DC2626] dark:text-slate-400 dark:hover:bg-red-950/40 dark:hover:text-red-400"
+            className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-[#4B5563] hover:bg-[#FEF2F2] hover:text-[#B91C1C] dark:text-[#9CA3AF] dark:hover:bg-[#2A1215] dark:hover:text-[#F87171]"
             title={collapsed ? 'Logout' : undefined}
           >
-            <LogOut className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
             {!collapsed && <span>Logout</span>}
           </button>
+          {!collapsed && (
+            <div className="mt-2 flex items-center gap-3 px-3 text-[11px] text-[#6B7280] dark:text-[#7A828E]">
+              <Link to="/privacy" className="hover:underline">Privacy</Link>
+              <span>/</span>
+              <Link to="/terms" className="hover:underline">Terms</Link>
+            </div>
+          )}
         </div>
       </aside>
 
-      {/* Mobile Drawer */}
       {mobileOpen && (
         <div
           className="no-print fixed inset-0 z-50 flex lg:hidden"
@@ -119,20 +120,20 @@ export function AppLayout() {
           aria-modal="true"
           aria-label="Mobile navigation"
         >
-          <div className="fixed inset-0 bg-slate-950/50" onClick={() => setMobileOpen(false)} />
-          <div className="relative flex w-64 flex-col bg-white shadow-xl dark:bg-slate-900">
-            <div className="flex h-16 items-center justify-between border-b border-slate-200 px-4 dark:border-slate-800">
+          <div className="fixed inset-0 bg-black/55" onClick={() => setMobileOpen(false)} />
+          <div className="relative flex w-60 flex-col border-r border-[#D8DCE3] bg-[#FBFBFC] dark:border-[#2A2F36] dark:bg-[#181B1F]">
+            <div className="flex h-14 items-center justify-between border-b border-[#D8DCE3] px-4 dark:border-[#2A2F36]">
               <Logo />
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close navigation menu"
-                className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="rounded-md p-1 text-[#6B7280] hover:bg-[#ECEFF3] dark:hover:bg-[#272C33]"
               >
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" />
               </button>
             </div>
-            <nav className="flex-1 space-y-1 p-3">
+            <nav className="flex-1 space-y-1 p-2.5">
               {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
                 <NavLink
                   key={to}
@@ -140,18 +141,18 @@ export function AppLayout() {
                   className={navLinkClass}
                   onClick={() => setMobileOpen(false)}
                 >
-                  <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{label}</span>
                 </NavLink>
               ))}
             </nav>
-            <div className="border-t border-slate-200 p-3 dark:border-slate-800">
+            <div className="border-t border-[#D8DCE3] p-2.5 dark:border-[#2A2F36]">
               <button
                 type="button"
                 onClick={handleLogout}
-                className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-red-50 hover:text-[#DC2626] dark:text-slate-400 dark:hover:bg-red-950/40 dark:hover:text-red-400"
+                className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-[#4B5563] hover:bg-[#FEF2F2] hover:text-[#B91C1C] dark:text-[#9CA3AF] dark:hover:bg-[#2A1215]"
               >
-                <LogOut className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Logout</span>
               </button>
             </div>
@@ -159,22 +160,21 @@ export function AppLayout() {
         </div>
       )}
 
-      {/* Main Column */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="no-print sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white/95 px-4 backdrop-blur sm:px-6 dark:border-slate-800 dark:bg-slate-900/95">
+        <header className="no-print sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#D8DCE3] bg-[#FBFBFC] px-4 sm:px-6 dark:border-[#2A2F36] dark:bg-[#181B1F]">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
-              className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden dark:text-slate-300 dark:hover:bg-slate-800"
+              className="rounded-md p-1.5 text-[#4B5563] hover:bg-[#ECEFF3] lg:hidden dark:text-[#9CA3AF] dark:hover:bg-[#272C33]"
             >
               <Menu className="h-5 w-5" />
             </button>
             <div className="lg:hidden">
               <Logo />
             </div>
-            <span className="hidden text-xs font-medium text-slate-500 sm:inline-block dark:text-slate-400">
+            <span className="hidden font-mono text-xs text-[#6B7280] sm:inline-block dark:text-[#9CA3AF]">
               Catch configuration errors before they become production incidents.
             </span>
           </div>
@@ -184,19 +184,21 @@ export function AppLayout() {
               type="button"
               onClick={toggleTheme}
               aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="rounded-lg border border-slate-200 p-2 text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="rounded-md border border-[#C8CDD6] p-1.5 text-[#4B5563] hover:bg-[#ECEFF3] dark:border-[#343A43] dark:text-[#D1D5DB] dark:hover:bg-[#272C33]"
             >
               {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
-            <div className="flex items-center gap-2.5 border-l border-slate-200 pl-3 dark:border-slate-800">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#4F46E5] text-xs font-semibold text-white">
+            <div className="flex items-center gap-2.5 border-l border-[#D8DCE3] pl-3 dark:border-[#2A2F36]">
+              <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[#1D4ED8] text-xs font-semibold text-white">
                 {(user?.name || 'U').charAt(0).toUpperCase()}
               </div>
               <div className="hidden text-right sm:block">
-                <p className="text-xs font-semibold text-slate-800 dark:text-slate-100">
+                <p className="text-xs font-semibold text-[#181B1F] dark:text-[#F3F4F6]">
                   {user?.name || 'Engineer'}
                 </p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">{user?.email}</p>
+                <p className="font-mono text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
+                  {user?.email}
+                </p>
               </div>
             </div>
           </div>
@@ -209,4 +211,3 @@ export function AppLayout() {
     </div>
   );
 }
-

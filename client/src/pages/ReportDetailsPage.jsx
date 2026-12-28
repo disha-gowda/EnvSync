@@ -91,11 +91,11 @@ export function ReportDetailsPage() {
       <article className="print-container card space-y-6 p-6">
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-5 dark:border-slate-800">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#4F46E5]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
               EnvSync Deployment Readiness Audit
             </p>
             <h2 className="mt-1 text-xl font-bold text-slate-900 dark:text-white">
-              {report.projectName} — {report.environmentName} ({report.environmentType})
+              {report.projectName}: {report.environmentName} ({report.environmentType})
             </h2>
             <p className="mt-1 text-xs text-slate-500">
               Audit Timestamp: {formatDateTime(report.createdAt)}

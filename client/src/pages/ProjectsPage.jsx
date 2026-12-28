@@ -183,13 +183,13 @@ export function ProjectsPage() {
           {projects.map((project) => (
             <div
               key={project._id}
-              className="card flex flex-col justify-between p-5 transition hover:border-indigo-300 dark:hover:border-indigo-700"
+              className="card flex flex-col justify-between p-5 transition hover:border-blue-300 dark:hover:border-blue-800"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <Link
                     to={`/projects/${project._id}`}
-                    className="text-base font-semibold text-slate-900 hover:text-[#4F46E5] dark:text-white dark:hover:text-indigo-400"
+                    className="text-base font-semibold text-slate-900 hover:text-[#1D4ED8] dark:text-white dark:hover:text-blue-400"
                   >
                     {project.name}
                   </Link>
@@ -246,7 +246,7 @@ export function ProjectsPage() {
                   </button>
                   <Link
                     to={`/projects/${project._id}`}
-                    className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[#4F46E5] hover:bg-indigo-50 dark:text-indigo-400 dark:hover:bg-indigo-950/40"
+                    className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[#1D4ED8] hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-blue-950/40"
                   >
                     Open
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -323,7 +323,7 @@ export function ProjectsPage() {
           <label className="flex items-start gap-2.5 rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm dark:border-slate-700 dark:bg-slate-800/50">
             <input
               type="checkbox"
-              className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#4F46E5]"
+              className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#1D4ED8]"
               {...register('createDefaultEnvironments')}
             />
             <span>
