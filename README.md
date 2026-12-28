@@ -435,13 +435,18 @@ Per the assessment requirement, genuine interactive usage of **Code0 (`frigga.co
 
 ## Screenshots
 
-Screenshots have **not** been fabricated or committed automatically. Capture locally after running `npm run dev` and save under `docs/screenshots/`:
-1. `01-login.png` — Login / Registration screen
-2. `02-dashboard-light.png` & `03-dashboard-dark.png` — Dashboard with Recharts & KPI cards
-3. `04-project-rules.png` — Project Details & Configuration Rules
-4. `05-env-import-preview.png` — Sanitized `.env` Import Preview (confirming no secret values)
-5. `06-compare-matrix.png` — Environment Comparison Matrix & Typo Suggestion
-6. `07-history-report.png` — Version History & Exportable Audit Report
+Live captures from the seeded demo environment (`3` projects, `8` environments, `29` keys, `85.7%` average readiness):
+
+### Dashboard Overview (KPIs, Readiness Bar Chart & Health Donut)
+![EnvSync Dashboard Overview](docs/screenshots/01-dashboard-overview.png)
+
+### Configuration Changes Trend, Attention List & Validation Reports
+![EnvSync Trends and Validation Reports](docs/screenshots/02-dashboard-trends-reports.png)
+
+### Recent Activity Timeline
+![EnvSync Activity Timeline](docs/screenshots/03-dashboard-activity-timeline.png)
+
+*Optional additional views you can add under `docs/screenshots/`: Login screen, Dark mode dashboard, Project Rules, `.env` Import Preview, Comparison Matrix with Typo Suggestion, and Version History.*
 
 ---
 

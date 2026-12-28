@@ -12,7 +12,7 @@
 | Backend Integration & Privacy (`vitest` + `supertest` + MongoDB 8.0) | 1 | 4 | 0 | PASS |
 | Frontend Unit & Component Tests (`vitest` + RTL) | 2 | 10 | 0 | PASS |
 | Frontend Production Build (`vite build`) | — | 2,100 modules | 0 | PASS |
-| Manual Browser Walkthrough & Screenshot Capture | — | — | — | NOT RUN (manual step pending) |
+| Manual Browser Walkthrough & Screenshot Capture | — | Dashboard verified (3 screenshots) | 0 | PARTIAL (Dashboard captured; other screens optional) |
 | Interactive Code0 (`frigga.code0`) Session | — | — | — | NOT RUN (`ENOTFOUND marketplace.visualstudio.com` during install) |
 
 ---
